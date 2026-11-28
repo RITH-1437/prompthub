@@ -25,3 +25,20 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# --- Secrets: never commit (added by projects audit 2026-11-28) ---
+.env
+.env.*
+!.env*.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+*recovery-codes*.txt
+
+# Additional secrets patterns (audit supplement 2026-11-28)
+*.pfx
+secrets/
+*.secret
+prompt_hub_backup*.sql
