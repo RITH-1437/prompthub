@@ -57,7 +57,7 @@
 
                 <div class="flex-1 min-w-0 pt-1 relative z-20">
                     <p class="text-slate-300 text-sm leading-relaxed">
-                        {!! $notification->data['message'] ?? 'You have a new notification.' !!}
+                        {{ $notification->data['message'] ?? 'You have a new notification.' }}
                     </p>
                     <p class="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
                         <i data-lucide="clock" class="w-3.5 h-3.5"></i>

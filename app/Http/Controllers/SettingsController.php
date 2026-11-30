@@ -43,7 +43,7 @@ class SettingsController extends Controller
                     if (str_starts_with($value, 'data:image/')) {
                         if (
                             ! preg_match(
-                                '/^data:image\/([a-zA-Z0-9.+-]+);base64,(.+)$/s',
+                                '/^data:image\/(png|jpe?g|gif|webp);base64,(.+)$/is',
                                 $value,
                                 $matches
                             )
@@ -55,7 +55,7 @@ class SettingsController extends Controller
 
                         $decoded = base64_decode($matches[2], true);
 
-                        if ($decoded === false) {
+                        if ($decoded === false || @getimagesizefromstring($decoded) === false) {
                             $fail('Avatar must be a valid URL or an uploaded image path.');
 
                             return;
@@ -68,7 +68,10 @@ class SettingsController extends Controller
                         return;
                     }
 
-                    if (filter_var($value, FILTER_VALIDATE_URL)) {
+                    if (
+                        filter_var($value, FILTER_VALIDATE_URL)
+                        && in_array(strtolower((string) parse_url($value, PHP_URL_SCHEME)), ['http', 'https'], true)
+                    ) {
                         if (strlen($value) > 4096) {
                             $fail('Avatar URL must not be greater than 4096 characters.');
                         }
@@ -89,7 +92,7 @@ class SettingsController extends Controller
             $avatarUrl = Storage::url($path);
         } elseif ($avatarUrl && str_starts_with($avatarUrl, 'data:image/')) {
             preg_match(
-                '/^data:image\/([a-zA-Z0-9.+-]+);base64,(.+)$/s',
+                '/^data:image\/(png|jpe?g|gif|webp);base64,(.+)$/is',
                 $avatarUrl,
                 $matches
             );

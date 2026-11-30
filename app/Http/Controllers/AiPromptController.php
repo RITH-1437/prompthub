@@ -30,7 +30,7 @@ class AiPromptController extends Controller
                     'https://openrouter.ai/api/v1/chat/completions',
                     [
                         'headers' => [
-                            'Authorization' => 'Bearer ' . env('OPENROUTER_API_KEY'),
+                            'Authorization' => 'Bearer ' . config('services.openrouter.key'),
                             'Content-Type'  => 'application/json',
                             'HTTP-Referer'  => config('app.url'),
                             'X-Title'       => 'PromptHub',
@@ -77,6 +77,9 @@ class AiPromptController extends Controller
     {
         $request->validate([
             'message' => 'required|string',
+            'history' => 'nullable|array',
+            'history.*.role' => 'required_with:history|in:user,assistant',
+            'history.*.content' => 'required_with:history|string',
         ]);
 
         $client = new Client([
@@ -124,7 +127,7 @@ class AiPromptController extends Controller
                     'https://openrouter.ai/api/v1/chat/completions',
                     [
                         'headers' => [
-                            'Authorization' => 'Bearer ' . env('OPENROUTER_API_KEY'),
+                            'Authorization' => 'Bearer ' . config('services.openrouter.key'),
                             'Content-Type'  => 'application/json',
                             'HTTP-Referer'  => config('app.url'),
                             'X-Title'       => 'PromptHub',

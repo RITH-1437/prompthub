@@ -68,7 +68,7 @@ class Prompt extends Model
     public function averageRating()
     {
         return round(
-            $this->ratings()->avg('rating'),
+            (float) ($this->ratings()->avg('rating') ?? 0),
             1
         );
     }

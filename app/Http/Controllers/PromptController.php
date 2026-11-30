@@ -56,7 +56,7 @@ class PromptController extends Controller
         $request->validate([
             'title' => 'required|max:255',
             'content' => 'required',
-            'category_id' => 'required',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         $prompt = Prompt::create([
@@ -93,6 +93,8 @@ class PromptController extends Controller
 
     public function edit(Prompt $prompt)
     {
+        abort_unless($prompt->user_id === auth()->id(), 403);
+
         $categories = Category::all();
 
         return view('prompts.edit', compact('prompt', 'categories'));
@@ -100,10 +102,12 @@ class PromptController extends Controller
 
     public function update(Request $request, Prompt $prompt)
     {
+        abort_unless($prompt->user_id === auth()->id(), 403);
+
         $request->validate([
             'title' => 'required|max:255',
             'content' => 'required',
-            'category_id' => 'required',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         $prompt->update([
@@ -128,6 +132,8 @@ class PromptController extends Controller
 
     public function destroy(Prompt $prompt)
     {
+        abort_unless($prompt->user_id === auth()->id(), 403);
+
         $prompt->delete();
 
         return redirect('/prompts')
