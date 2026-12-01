@@ -19,10 +19,11 @@
         
         <!-- Search Bar -->
         <form action="/explore" method="GET" class="relative z-10 w-full max-w-2xl mt-4">
+            <label for="explore-search" class="sr-only">Search prompts, categories, or keywords</label>
             <div class="relative flex items-center">
-                <i data-lucide="search" class="absolute left-4 w-5 h-5 text-slate-400"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search prompts, categories, or keywords..." class="w-full bg-slate-950/80 border border-slate-700 rounded-2xl py-4 pl-12 pr-32 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors shadow-inner">
-                <button type="submit" class="absolute right-2 bg-purple-600 hover:bg-purple-500 text-white font-medium px-6 py-2 rounded-xl transition-colors shadow-lg shadow-purple-500/20">
+                <i data-lucide="search" class="absolute left-4 w-5 h-5 text-slate-400" aria-hidden="true"></i>
+                <input id="explore-search" type="text" name="search" value="{{ request('search') }}" placeholder="Search prompts, categories, or keywords..." class="w-full bg-slate-950/80 border border-slate-700 rounded-2xl py-4 pl-12 pr-28 sm:pr-32 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors shadow-inner">
+                <button type="submit" class="absolute right-2 min-h-[44px] bg-purple-600 hover:bg-purple-500 text-white font-medium px-5 sm:px-6 py-2 rounded-xl transition-colors shadow-lg shadow-purple-500/20">
                     Search
                 </button>
             </div>

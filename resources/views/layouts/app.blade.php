@@ -16,6 +16,9 @@
 </head>
 
 <body class="bg-slate-950 text-white min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+        Skip to main content
+    </a>
 
     <div class="min-h-screen lg:flex">
 
@@ -23,15 +26,15 @@
         <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden backdrop-blur-sm transition-opacity duration-300"></div>
 
         <!-- Mobile header with menu toggle -->
-        <div class="lg:hidden fixed top-0 left-0 right-0 z-20 flex items-center gap-3 px-4 h-14 bg-slate-900/95 backdrop-blur-xl border-b border-slate-800">
-            <button id="sidebarToggle" type="button" class="p-2 -ml-2 rounded-lg hover:bg-slate-800 transition">
-                <i data-lucide="menu" class="w-5 h-5"></i>
+        <header class="lg:hidden fixed top-0 left-0 right-0 z-20 flex items-center gap-3 px-4 h-14 bg-slate-900/95 backdrop-blur-xl border-b border-slate-800">
+            <button id="sidebarToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar" class="min-w-[44px] min-h-[44px] flex items-center justify-center -ml-2 rounded-lg hover:bg-slate-800 transition">
+                <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
             </button>
             <a href="/" class="flex items-center gap-2">
                 <img src="{{ asset('images/logo.png') }}" alt="PromptHub Logo" class="w-7 h-7 rounded-md shadow-sm">
                 <span class="font-bold text-blue-500">PromptHub</span>
             </a>
-        </div>
+        </header>
 
         <aside id="sidebar" class="w-64 bg-slate-900 border-r border-slate-800 p-6 overflow-y-auto fixed inset-y-0 left-0 z-40 -translate-x-full lg:relative lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-300 ease-in-out">
 
@@ -40,17 +43,17 @@
                     class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition duration-200">
 
                     <img src="{{ asset('images/logo.png') }}" alt="PromptHub Logo" class="w-8 h-8 rounded-md shadow-sm">
-                    <h1 class="text-2xl font-bold text-blue-500">
+                    <span class="text-2xl font-bold text-blue-500">
                         PromptHub
-                    </h1>
+                    </span>
                 </a>
-                <button id="sidebarClose" type="button" class="lg:hidden p-1 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button id="sidebarClose" type="button" aria-label="Close navigation menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2 rounded-lg hover:bg-slate-800 transition text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
                 </button>
             </div>
 
 
-            <nav class="mt-10 space-y-4">
+            <nav aria-label="Primary navigation" class="mt-10 space-y-2">
 
                 @auth
                 <a href="/dashboard" class="flex items-center gap-3 block text-slate-300 hover:text-blue-500">
@@ -74,9 +77,9 @@
                     Explore
                 </a>
 
-                <a href="/trending" class="flex items-center gap-3 text-slate-300 hover:text-blue-500 transition">
+                <a href="/trending" class="flex items-center gap-3 py-1 text-slate-300 hover:text-blue-500 transition">
 
-                    <i data-lucide="flame"></i>
+                    <i data-lucide="flame" class="w-5 h-5"></i>
 
                     Trending
 
@@ -158,15 +161,15 @@
                 </a>
                 @if(auth()->user()->is_admin)
 
-                    <a href="/admin" class="flex items-center gap-3 text-slate-300 hover:text-blue-500 transition">
-                        <i data-lucide="shield"></i>
+                    <a href="/admin" class="flex items-center gap-3 py-1 text-slate-300 hover:text-blue-500 transition">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
                         Admin
                     </a>
 
                 @endif
 
-                <a href="{{ route('settings.edit') }}" class="flex items-center gap-3 text-slate-300 hover:text-blue-500 transition">
-                    <i data-lucide="settings"></i>
+                <a href="{{ route('settings.edit') }}" class="flex items-center gap-3 py-1 text-slate-300 hover:text-blue-500 transition">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
                     Settings
                 </a>
 
@@ -199,7 +202,7 @@
 
         </aside>
 
-        <main class="flex-1 p-4 sm:p-6 lg:p-8 pt-[4.5rem] lg:pt-8 pb-20 lg:pb-8 min-w-0">
+        <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 pt-[4.5rem] lg:pt-8 pb-20 lg:pb-8 min-w-0">
 
             @yield('content')
 
@@ -209,7 +212,7 @@
 
     <!-- Mobile Bottom Navigation -->
     @auth
-    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 safe-area-bottom">
+    <nav aria-label="Mobile bottom navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 safe-area-bottom">
         <div class="flex items-center justify-around px-2 py-1">
             <a href="/dashboard" class="flex flex-col items-center gap-0.5 py-2 px-3 rounded-xl text-slate-400 hover:text-blue-500 transition-colors">
                 <i data-lucide="home" class="w-5 h-5"></i>
@@ -261,10 +264,10 @@
     <div id="aiFabContainer" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-3"
          data-last-msg="{{ $lastMsg ? e($lastMsg) : '' }}"
          data-conversations="{{ e($conversationsJson) }}">
-        <button id="aiFabBtn" type="button"
+        <button id="aiFabBtn" type="button" aria-label="Open AI Assistant"
             class="w-14 h-14 bg-gradient-to-br from-violet-500 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 rounded-full flex items-center justify-center shadow-lg shadow-violet-500/40 transition-all duration-300 hover:scale-110 group relative">
             <div class="absolute inset-0 rounded-full bg-white/20 animate-ping opacity-0 group-hover:opacity-100"></div>
-            <i data-lucide="bot" class="w-7 h-7 text-white relative z-10 group-hover:animate-bounce"></i>
+            <i data-lucide="bot" class="w-7 h-7 text-white relative z-10 group-hover:animate-bounce" aria-hidden="true"></i>
         </button>
 
         <div id="aiFabLoading" class="hidden bg-slate-900/90 backdrop-blur-md border border-slate-700/50 rounded-2xl px-5 py-3 shadow-xl flex items-center gap-3">
@@ -275,11 +278,11 @@
             <span class="text-sm font-medium text-slate-200">Initializing AI...</span>
         </div>
 
-        <div id="aiFabChat" class="hidden bg-slate-900/95 backdrop-blur-2xl border border-slate-700/50 rounded-2xl overflow-hidden shadow-[0_0_50px_-12px_rgba(139,92,246,0.25)] w-[22rem] sm:w-[24rem] flex flex-col transition-all duration-300 mb-2">
+        <div id="aiFabChat" class="hidden bg-slate-900/95 backdrop-blur-2xl border border-slate-700/50 rounded-2xl overflow-hidden shadow-[0_0_50px_-12px_rgba(139,92,246,0.25)] w-[calc(100vw-2rem)] sm:w-[24rem] flex flex-col transition-all duration-300 mb-2">
             <div class="flex items-center justify-between bg-gradient-to-r from-slate-800 to-slate-800/80 px-5 py-4 border-b border-slate-700/50">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center shadow-md shadow-violet-500/20">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                        <i data-lucide="sparkles" class="w-4 h-4 text-white" aria-hidden="true"></i>
                     </div>
                     <div>
                         <span class="font-bold text-sm text-white block leading-tight">AI Assistant</span>
@@ -287,20 +290,20 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-0.5">
-                    <button id="historyFab" type="button" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-1.5" title="History">
-                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    <button id="historyFab" type="button" aria-label="Conversation history" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-2" title="History">
+                        <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
-                    <button id="clearChatFab" type="button" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-1.5" title="Clear Chat">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <button id="clearChatFab" type="button" aria-label="Clear chat" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-2" title="Clear Chat">
+                        <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
-                    <button id="newChatFab" type="button" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-1.5" title="New Chat">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    <button id="newChatFab" type="button" aria-label="New chat" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-2" title="New Chat">
+                        <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
-                    <button id="maximizeAiFab" type="button" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-1.5" title="Maximize">
-                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <button id="maximizeAiFab" type="button" aria-label="Maximize chat" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-2" title="Maximize">
+                        <i data-lucide="maximize-2" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
-                    <button id="closeAiFab" type="button" class="text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition p-1.5" title="Close">
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                    <button id="closeAiFab" type="button" aria-label="Close chat" class="text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition p-2" title="Close">
+                        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -310,19 +313,19 @@
             <div id="aiFabHistory" class="hidden h-[22rem] sm:h-96 overflow-y-auto p-4 space-y-2 text-sm">
                 <div class="flex items-center justify-between mb-3">
                     <span class="font-semibold text-slate-300">Conversations</span>
-                    <button id="closeHistoryFab" type="button" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-1.5">
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                    <button id="closeHistoryFab" type="button" aria-label="Close conversation history" class="text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition p-2">
+                        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div id="historyList" class="space-y-1"></div>
             </div>
 
             <div class="border-t border-slate-700/50 p-3 bg-slate-800/30 flex gap-2">
-                <input id="aiFabInput" type="text" placeholder="Ask me anything..."
+                <input id="aiFabInput" type="text" placeholder="Ask me anything..." aria-label="Ask AI Assistant"
                     class="flex-1 bg-slate-900/50 border border-slate-600/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner">
-                <button id="aiFabSend" type="button"
-                    class="bg-violet-600 hover:bg-violet-500 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/20 transition-all hover:scale-105 group shrink-0">
-                    <i data-lucide="send" class="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"></i>
+                <button id="aiFabSend" type="button" aria-label="Send message"
+                    class="bg-violet-600 hover:bg-violet-500 text-white w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/20 transition-all hover:scale-105 group shrink-0">
+                    <i data-lucide="send" class="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -365,6 +368,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sidebar.classList.add('translate-x-0');
         backdrop.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        if (sidebarToggleBtn) sidebarToggleBtn.setAttribute('aria-expanded', 'true');
     }
 
     function closeSidebar() {
@@ -373,6 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sidebar.classList.remove('translate-x-0');
         backdrop.classList.add('hidden');
         document.body.style.overflow = '';
+        if (sidebarToggleBtn) sidebarToggleBtn.setAttribute('aria-expanded', 'false');
     }
 
     if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', openSidebar);

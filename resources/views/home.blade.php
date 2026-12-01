@@ -7,9 +7,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-blue-500/30 selection:text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+        Skip to main content
+    </a>
 
     <!-- Mobile Hamburger Button -->
-    <button id="mobileMenuBtn" type="button" class="fixed top-5 right-4 z-50 sm:hidden p-2 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white transition-colors">
+    <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenuDrawer" class="fixed top-4 right-4 z-50 sm:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white transition-colors">
         <i data-lucide="menu" class="w-5 h-5"></i>
     </button>
 
@@ -66,7 +69,7 @@
     </div>
 
     <!-- Navigation Bar -->
-    <nav class="fixed w-full z-30 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50">
+    <nav aria-label="Primary navigation" class="fixed w-full z-30 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/50">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             
             <!-- Logo -->
@@ -99,7 +102,7 @@
                     <!-- Logout Form -->
                     <form action="/logout" method="POST" class="m-0 hidden sm:block">
                         @csrf
-                        <button type="submit" class="text-slate-400 hover:text-rose-400 p-2 rounded-lg hover:bg-rose-500/10 transition-colors" title="Log out">
+                        <button type="submit" aria-label="Log out" class="text-slate-400 hover:text-rose-400 p-2 rounded-lg hover:bg-rose-500/10 transition-colors" title="Log out">
                             <i data-lucide="log-out" class="w-5 h-5"></i>
                         </button>
                     </form>
@@ -112,6 +115,7 @@
         </div>
     </nav>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <div class="relative pt-32 pb-20 sm:pt-40 sm:pb-24 overflow-hidden">
         
@@ -213,6 +217,8 @@
         </div>
     </div>
 
+    </main>
+
     <!-- Footer -->
     <footer class="border-t border-slate-800/50 bg-slate-950 py-12 mt-auto">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
@@ -223,7 +229,7 @@
             <div class="flex items-center gap-6 text-sm text-slate-500">
                 <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
-                <a href="https://github.com" target="_blank" class="hover:text-white transition-colors">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="PromptHub on GitHub" class="hover:text-white transition-colors">
                     <i data-lucide="github" class="w-5 h-5"></i>
                 </a>
             </div>
@@ -242,6 +248,7 @@ document.addEventListener('DOMContentLoaded', function () {
         menuBtn.addEventListener('click', function () {
             drawer.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            menuBtn.setAttribute('aria-expanded', 'true');
             if (window.lucide) window.lucide.createIcons({ icons: window.lucide.icons });
         });
 
@@ -249,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function () {
             backdrop.addEventListener('click', function () {
                 drawer.classList.add('hidden');
                 document.body.style.overflow = '';
+                menuBtn.setAttribute('aria-expanded', 'false');
             });
         }
 
@@ -256,6 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
             el.addEventListener('click', function () {
                 drawer.classList.add('hidden');
                 document.body.style.overflow = '';
+                menuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }

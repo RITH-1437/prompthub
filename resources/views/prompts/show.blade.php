@@ -17,7 +17,7 @@
                 </div>
 
             @endif
-            <h1 class="text-5xl font-bold mb-4 text-white">
+            <h1 class="text-3xl sm:text-5xl font-bold mb-4 text-white break-words">
                 {{ $prompt->title }}
             </h1>
 
@@ -65,17 +65,17 @@
                         @if ($prompt->isFavorited())
                             @method('DELETE')
                         @endif
-                        <button type="submit" class="p-1 text-slate-400 hover:text-red-500 transition"
+                        <button type="submit" aria-label="{{ $prompt->isFavorited() ? 'Remove from favorites' : 'Add to favorites' }}" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 transition"
                             title="{{ $prompt->isFavorited() ? 'Unfavorite' : 'Favorite' }}">
                             <i data-lucide="heart"
-                                class="w-5 h-5 {{ $prompt->isFavorited() ? 'fill-red-500 text-red-500' : '' }}">
+                                class="w-5 h-5 {{ $prompt->isFavorited() ? 'fill-red-500 text-red-500' : '' }}" aria-hidden="true">
                             </i>
                         </button>
                     </form>
 
                     {{-- Copy Button --}}
-                    <button id="copyButton-{{ $prompt->id }}" onclick="copyPrompt({{ $prompt->id }})"
-                        class="p-1 text-slate-400 hover:text-white transition" title="Copy prompt">
+                    <button id="copyButton-{{ $prompt->id }}" type="button" onclick="copyPrompt({{ $prompt->id }})" aria-label="Copy prompt"
+                        class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white transition" title="Copy prompt">
                         <span id="icon-copy-{{ $prompt->id }}">
                             <i data-lucide="copy" class="w-5 h-5"></i>
                         </span>
@@ -162,10 +162,11 @@
             <form action="/prompts/{{ $prompt->id }}/comments" method="POST" class="mb-6">
                 @csrf
 
-                <textarea name="content" rows="4" placeholder="Write a comment..."
-                    class="w-full bg-slate-900 border border-slate-800 rounded-xl p-4" required></textarea>
+                <label for="comment-content" class="sr-only">Write a comment</label>
+                <textarea id="comment-content" name="content" rows="4" placeholder="Write a comment..."
+                    class="w-full bg-slate-900 border border-slate-800 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors" required></textarea>
 
-                <button class="mt-3 bg-blue-500 hover:bg-blue-600 px-5 py-3 rounded-xl font-semibold">
+                <button type="submit" class="mt-3 bg-blue-500 hover:bg-blue-600 px-5 py-3 rounded-xl font-semibold text-white transition-colors">
                     Post Comment
                 </button>
 

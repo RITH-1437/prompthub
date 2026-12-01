@@ -5,7 +5,7 @@
     
     <!-- Register Header -->
     <div class="w-full sm:mx-auto sm:max-w-md text-center mb-8 relative z-20">
-        <img src="{{ asset('images/logo.png') }}" alt="PromptHub Logo" class="w-16 h-16 rounded-2xl shadow-lg shadow-blue-500/30 mb-4">
+        <img src="{{ asset('images/logo.png') }}" alt="PromptHub Logo" class="mx-auto w-16 h-16 rounded-2xl shadow-lg shadow-blue-500/30 mb-4">
         <h2 class="text-3xl font-extrabold text-white tracking-tight">
             Create Account
         </h2>
