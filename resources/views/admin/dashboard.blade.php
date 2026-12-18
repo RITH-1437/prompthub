@@ -162,7 +162,7 @@
                                     <td class="px-6 py-4 text-slate-400">{{ $user->created_at ? $user->created_at->format('M d, Y') : 'Unknown' }}</td>
                                     <td class="px-6 py-4 text-right space-x-2">
                                         <a href="/users/{{ $user->id }}" class="text-slate-400 hover:text-white transition inline-block" title="View Profile"><i data-lucide="eye" class="w-4 h-4 inline"></i></a>
-                                        <form action="/admin/users/{{ $user->id }}" method="POST" class="inline-block" onsubmit="return confirm('Delete user {{ $user->name }}?');">
+                                        <form action="/admin/users/{{ $user->id }}" method="POST" class="inline-block" data-confirm="Delete user {{ $user->name }}?" onsubmit="return confirm(this.dataset.confirm);">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="text-rose-400 hover:text-rose-300 transition" title="Delete User"><i data-lucide="ban" class="w-4 h-4 inline"></i></button>

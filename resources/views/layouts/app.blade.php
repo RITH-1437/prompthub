@@ -646,6 +646,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function renderMd(text) {
+        text = String(text ?? '');
         text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         text = text.replace(/```(\w*)\n?([\s\S]*?)```/g, function (_, lang, code) {
             var langAttr = lang ? ' class="language-' + lang + '"' : '';

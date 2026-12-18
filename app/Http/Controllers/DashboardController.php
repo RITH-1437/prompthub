@@ -14,7 +14,7 @@ class DashboardController extends Controller
 
         $totalFollowers = $user->followers()->count();
 
-        $totalChats = \App\Models\Conversation::count();
+        $totalChats = \App\Models\Conversation::where('user_id', $user->id)->count();
 
         $recentPrompts = $user->prompts()
             ->latest()

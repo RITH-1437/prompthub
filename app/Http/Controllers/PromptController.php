@@ -63,7 +63,7 @@ class PromptController extends Controller
             'user_id' => auth()->id(),
             'category_id' => $request->category_id,
             'title' => $request->title,
-            'slug' => Str::slug($request->title),
+            'slug' => $this->uniquePromptSlug($request->title),
             'prompt_content' => $request->content,
         ]);
 
@@ -78,13 +78,7 @@ class PromptController extends Controller
         }
 
         if ($request->filled('tags')) {
-            $tagIds = [];
-            $tags = array_filter(array_map('trim', explode(',', $request->tags)));
-            foreach ($tags as $tagName) {
-                $tag = Tag::firstOrCreate(['name' => $tagName], ['slug' => Str::slug($tagName)]);
-                $tagIds[] = $tag->id;
-            }
-            $prompt->tags()->sync($tagIds);
+            $prompt->tags()->sync($this->resolveTagIds($request->tags));
         }
 
         return redirect('/prompts')
@@ -117,13 +111,7 @@ class PromptController extends Controller
         ]);
 
         if ($request->has('tags')) {
-            $tagIds = [];
-            $tags = array_filter(array_map('trim', explode(',', $request->tags)));
-            foreach ($tags as $tagName) {
-                $tag = Tag::firstOrCreate(['name' => $tagName], ['slug' => Str::slug($tagName)]);
-                $tagIds[] = $tag->id;
-            }
-            $prompt->tags()->sync($tagIds);
+            $prompt->tags()->sync($this->resolveTagIds((string) $request->tags));
         }
 
         return redirect('/prompts')
@@ -209,5 +197,41 @@ class PromptController extends Controller
             'success' => true,
             'new_count' => $prompt->copy_count,
         ]);
+    }
+
+    private function uniquePromptSlug(string $title): string
+    {
+        $base = Str::slug($title);
+        if ($base === '') {
+            $base = 'prompt';
+        }
+
+        $slug = $base;
+        $counter = 2;
+        while (Prompt::where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$counter;
+            $counter++;
+        }
+
+        return $slug;
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function resolveTagIds(string $rawTags): array
+    {
+        $tagIds = [];
+        $tags = array_filter(array_map('trim', explode(',', $rawTags)));
+        foreach ($tags as $tagName) {
+            $slug = Str::slug($tagName);
+            if ($slug === '') {
+                continue;
+            }
+            $tag = Tag::firstOrCreate(['slug' => $slug], ['name' => $tagName]);
+            $tagIds[] = $tag->id;
+        }
+
+        return array_values(array_unique($tagIds));
     }
 }
